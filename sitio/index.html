@@ -1,0 +1,409 @@
+<!DOCTYPE html>
+<html lang="es-MX">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>consorcioIA · Ecosistema empresarial de inteligencia artificial</title>
+<meta name="description" content="Diseñamos agentes, automatizaciones y sistemas de datos que convierten procesos dispersos en una operación inteligente. No sólo implementamos: también formamos a tu equipo.">
+<meta property="og:title" content="consorcioIA · Ecosistema empresarial de inteligencia artificial">
+<meta property="og:description" content="La IA que trabaja para ti, mientras tú haces crecer tu negocio.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://consorcioia.com/">
+<meta property="og:image" content="https://consorcioia.com/leon.webp">
+<meta name="theme-color" content="#07080a">
+<link rel="preload" as="image" href="leon.webp">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Exo+2:wght@500;700;800;900&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#07080a;--bg2:#0e1013;--line:#2a2618;--ink:#f2efe6;--mute:#a9a497;--gold:#e7b84a;--gold2:#ffdf8a;--deep:#8a6516}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:76px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
+a{color:inherit}
+img{max-width:100%}
+h1,h2,h3{font-family:"Exo 2",Inter,sans-serif;line-height:1.05;margin:0}
+h1{font-size:clamp(36px,5.4vw,66px);font-weight:900;letter-spacing:-.02em}
+h2{font-size:clamp(30px,3.6vw,46px);font-weight:800;letter-spacing:-.01em}
+h3{font-size:20px;font-weight:700}
+p{margin:0}
+.band{padding-block:clamp(48px,7vw,104px);padding-inline:max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+.lead{color:var(--mute);font-size:17px;max-width:60ch}
+.tag{display:inline-flex;align-items:center;gap:8px;color:var(--gold);font-size:14px;font-weight:600;margin-bottom:16px}
+.tag::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--gold);box-shadow:0 0 12px var(--gold)}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 22px;border-radius:12px;font-weight:600;text-decoration:none;border:1px solid var(--gold);transition:transform .2s,box-shadow .2s;font-size:15px;cursor:pointer;font-family:inherit}
+.btn.p{background:linear-gradient(135deg,var(--gold2),var(--gold));color:#1a1305;border:0}
+.btn.s{background:transparent;color:var(--ink)}
+.btn:hover{transform:translateY(-2px);box-shadow:0 10px 30px -10px var(--gold)}
+.btn:focus-visible,input:focus-visible,textarea:focus-visible,a:focus-visible{outline:2px solid var(--gold2);outline-offset:3px}
+
+
+/* barra */
+header{position:sticky;top:0;z-index:20;background:rgba(7,8,10,.78);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.bar{max-width:1240px;margin:0 auto;display:flex;align-items:center;gap:24px;padding:12px max(5vw,16px);justify-content:space-between}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;font-family:"Exo 2";font-weight:800;font-size:20px}
+.brand b{color:var(--gold)}
+.brand i{width:10px;height:10px;border-radius:50%;background:var(--gold);box-shadow:0 0 14px var(--gold);animation:pulse 2.4s infinite}
+nav{display:flex;gap:26px;font-size:15px;color:var(--mute)}
+nav a{text-decoration:none}nav a:hover{color:var(--ink)}
+@media(max-width:860px){nav{display:none}}
+
+/* portada */
+.hero{position:relative;overflow:hidden;background:var(--bg)}
+.lion{position:absolute;top:0;right:0;bottom:0;aspect-ratio:1176/1021;max-width:72vw}
+.lion img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:right center}
+.lion .fade{position:absolute;inset:0;background:linear-gradient(90deg,var(--bg) 0%,rgba(7,8,10,.5) 22%,transparent 45%),linear-gradient(0deg,var(--bg) 0%,transparent 18%)}
+.lion svg{position:absolute;inset:0;width:100%;height:100%}
+.scan{position:absolute;left:20%;right:0;height:120px;top:-120px;background:linear-gradient(180deg,transparent,rgba(255,223,138,.08) 70%,rgba(255,223,138,.5) 99%,transparent);animation:scan 6s cubic-bezier(.4,0,.6,1) infinite}
+.hero::before{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;background-image:linear-gradient(var(--line) 1px,transparent 1px),linear-gradient(90deg,var(--line) 1px,transparent 1px);background-size:56px 56px;mask-image:linear-gradient(90deg,#000 0%,transparent 60%);opacity:.45}
+.hgrid{position:relative;z-index:2;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.9fr);gap:clamp(24px,4vw,56px);align-items:center;min-height:min(86vh,760px)}
+@media(max-width:900px){.lion{position:relative;max-width:none;width:calc(100% + 2*max(5vw,16px));margin-inline:calc(-1*max(5vw,16px));margin-bottom:-14%}.lion .fade{background:linear-gradient(0deg,var(--bg) 2%,transparent 45%),linear-gradient(90deg,rgba(7,8,10,.6),transparent 40%)}.hero::before{mask-image:linear-gradient(180deg,transparent,#000 50%)}.hero.band{padding-top:0}}
+.hero h1 span{background:linear-gradient(100deg,var(--ink) 20%,var(--gold2) 50%,var(--gold) 70%);-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero .lead{margin:22px 0 30px}
+.ctas{display:flex;gap:12px;flex-wrap:wrap}
+.chips{display:flex;gap:10px;flex-wrap:wrap;margin-top:34px}
+.chip{border:1px solid var(--line);background:rgba(255,255,255,.03);border-radius:999px;padding:8px 14px;font-size:14px;color:var(--mute)}
+.chip b{color:var(--gold);font-weight:600}
+.eye{position:absolute;left:53.6%;top:42.6%;width:14px;height:14px;transform:translate(-50%,-50%);border-radius:50%;background:var(--gold2);box-shadow:0 0 0 6px rgba(255,223,138,.15),0 0 30px 6px var(--gold)}
+.eye::after{content:"";position:absolute;inset:-22px;border:1px solid var(--gold);border-radius:50%;animation:ring 2.4s ease-out infinite}
+.node{position:absolute;transform:translate(-50%,-50%);background:rgba(8,9,11,.72);backdrop-filter:blur(6px);border:1px solid var(--deep);border-radius:10px;padding:8px 12px;font-size:13px;white-space:nowrap;box-shadow:0 0 0 4px rgba(231,184,74,.04);transition:border-color .3s,box-shadow .3s}
+.node b{display:block;color:var(--gold);font-size:12px;font-weight:600}
+.node.on{border-color:var(--gold);box-shadow:0 0 24px -4px var(--gold)}
+.log{margin-top:18px;max-width:440px;background:rgba(10,11,13,.9);border:1px solid var(--line);border-radius:12px;padding:10px 14px;font-size:13px;color:var(--mute);min-height:44px}
+.log em{color:var(--gold2);font-style:normal}
+@media(max-width:900px){.hgrid{grid-template-columns:minmax(0,1fr);min-height:0}}
+@media(max-width:600px){.node{display:none}.chips{margin-top:24px}.chip{font-size:13px}.hero .lead{margin:16px 0 24px}.ctas .btn{flex:1 1 auto}.card,.ecard{padding:22px}.card h3{font-size:20px;padding-right:64px}.stat{font-size:46px}.head{margin-bottom:28px}.bar{gap:12px}.bar .btn{padding:0 16px}}
+
+/* cinta */
+.tape{border-block:1px solid var(--line);background:var(--bg2);overflow:hidden;padding:16px 0}
+.tape div{display:flex;gap:48px;width:max-content;animation:tape 40s linear infinite;font-family:"Exo 2";font-weight:700;font-size:18px;color:var(--mute)}
+.tape span::after{content:"◆";color:var(--gold);margin-left:48px;font-size:12px;vertical-align:middle}
+
+/* servicios */
+.head{display:flex;justify-content:space-between;align-items:end;gap:24px;flex-wrap:wrap;margin-bottom:40px}
+.head .lead{margin-top:14px}
+.bento{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:16px}
+@property --a{syntax:"<angle>";inherits:false;initial-value:0deg}
+.card,.ecard{position:relative;isolation:isolate;border:1px solid transparent;border-radius:20px;padding:26px;overflow:hidden;
+  background:linear-gradient(180deg,rgba(18,20,26,.96),rgba(9,10,12,.98)) padding-box,
+  conic-gradient(from var(--a),rgba(138,101,22,.35) 0deg,rgba(138,101,22,.35) 250deg,var(--gold2) 300deg,var(--gold) 320deg,rgba(138,101,22,.35) 360deg) border-box;
+  animation:spin 7s linear infinite;transition:transform .35s,box-shadow .35s}
+.card:nth-child(2n),.ecard:nth-child(2n){animation-duration:9s;animation-direction:reverse}
+.card:hover,.ecard:hover{transform:translateY(-4px);box-shadow:0 24px 60px -30px var(--gold),0 0 0 1px rgba(255,223,138,.15) inset}
+.card::before,.ecard::before{content:"";position:absolute;inset:0;z-index:-1;border-radius:inherit;pointer-events:none;
+  background-image:linear-gradient(rgba(231,184,74,.07) 1px,transparent 1px),linear-gradient(90deg,rgba(231,184,74,.07) 1px,transparent 1px);background-size:22px 22px;
+  mask-image:radial-gradient(120% 90% at 100% 0%,#000,transparent 65%)}
+.card::after,.ecard::after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;
+  background:radial-gradient(420px circle at var(--x,80%) var(--y,0%),rgba(231,184,74,.16),transparent 42%),
+  linear-gradient(105deg,transparent 40%,rgba(255,223,138,.10) 50%,transparent 60%) no-repeat;background-size:auto,250% 100%;background-position:0 0,150% 0;transition:background-position .9s}
+.card:hover::after,.ecard:hover::after{background-position:0 0,-60% 0}
+.hud{position:absolute;inset:10px;pointer-events:none;
+  background:linear-gradient(var(--gold),var(--gold)) 0 0/14px 1px,linear-gradient(var(--gold),var(--gold)) 0 0/1px 14px,
+  linear-gradient(var(--gold),var(--gold)) 100% 100%/14px 1px,linear-gradient(var(--gold),var(--gold)) 100% 100%/1px 14px;background-repeat:no-repeat;opacity:.7}
+.live{position:absolute;top:22px;right:24px;display:flex;align-items:center;gap:6px;font-size:13px;color:var(--gold2)}
+.live::before{content:"";width:7px;height:7px;border-radius:50%;background:#7dffb0;box-shadow:0 0 10px #7dffb0;animation:pulse 1.6s infinite}
+.card h3{margin:14px 0 8px;font-size:22px}
+.card p{color:var(--mute)}
+.card ul{list-style:none;padding:0;margin:18px 0 0;display:grid;gap:8px}
+.card li{display:flex;gap:10px;align-items:baseline}
+.card li::before{content:"";flex:none;width:6px;height:6px;border-radius:50%;background:var(--gold);transform:translateY(-2px)}
+.ico{position:relative;width:48px;height:48px;border-radius:14px;display:grid;place-items:center;background:radial-gradient(circle,#3a2a08,#120d03);border:1px solid var(--deep);box-shadow:0 0 24px -6px var(--gold)}
+.ico::after{content:"";position:absolute;inset:-7px;border:1px dashed rgba(231,184,74,.5);border-radius:18px;animation:spin2 12s linear infinite}
+.ico svg{width:22px;height:22px;stroke:var(--gold);fill:none;stroke-width:1.8}
+.c1{grid-column:span 4}.c2{grid-column:span 2}.c3{grid-column:span 3}.c4{grid-column:span 3}
+.wave{display:flex;align-items:center;gap:4px;height:64px;margin-top:22px}
+.wave i{flex:1;max-width:8px;border-radius:4px;background:linear-gradient(var(--gold2),var(--deep));height:20%;animation:wave 1.2s ease-in-out infinite}
+.stat{font-family:"Exo 2";font-weight:900;font-size:56px;color:var(--gold);line-height:1;margin-top:18px}
+@media(max-width:900px){.c1,.c2,.c3,.c4{grid-column:span 6}}
+
+/* método */
+.steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;counter-reset:s;position:relative}
+.step{border-top:2px solid var(--deep);padding-top:22px;position:relative}
+.step::before{content:"";position:absolute;top:-7px;left:0;width:12px;height:12px;border-radius:50%;background:var(--gold);box-shadow:0 0 16px var(--gold)}
+.step h3{margin-bottom:8px}
+.step p{color:var(--mute)}
+@media(max-width:760px){.steps{grid-template-columns:minmax(0,1fr)}}
+
+/* ecosistema */
+.eco{background:var(--bg2);border-block:1px solid var(--line)}
+.manifest{text-align:center;max-width:900px;margin:0 auto clamp(36px,5vw,64px)}
+.manifest .tag{justify-content:center}
+.manifest h2{font-size:clamp(34px,5vw,64px);font-weight:900}
+.manifest em{font-style:normal;background:linear-gradient(100deg,var(--gold2),var(--gold) 60%,#c98f1c);-webkit-background-clip:text;background-clip:text;color:transparent}
+.manifest .lead{margin:22px auto 0}
+.keys{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:12px 0;margin-top:30px}
+.keys span{display:inline-flex;align-items:center;gap:10px;min-height:48px;padding:0 20px;border:1px solid var(--deep);border-radius:999px;background:rgba(29,22,6,.6);font-family:"Exo 2";font-weight:700;font-size:18px;box-shadow:0 0 30px -12px var(--gold)}
+.keys i{width:9px;height:9px;border-radius:50%;background:var(--gold2);box-shadow:0 0 12px var(--gold);animation:pulse 2s infinite}
+.keys span:nth-of-type(2) i{animation-delay:.6s}.keys span:nth-of-type(3) i{animation-delay:1.2s}
+.keys b{width:clamp(18px,4vw,48px);height:1px;background:linear-gradient(90deg,var(--deep),var(--gold2),var(--deep));background-size:200% 100%;animation:flow 1.8s linear infinite}
+@media(max-width:600px){.keys{flex-direction:column;gap:0}.keys b{width:1px;height:16px;background:linear-gradient(var(--deep),var(--gold2))}.keys span{font-size:16px}}
+.egrid{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(0,1fr);gap:16px}
+.ecard{display:flex;flex-direction:column;gap:10px;text-decoration:none}
+.ecard small{color:var(--gold);font-weight:600;font-size:13px}
+.ecard p{color:var(--mute);flex:1}
+.ecard>span{color:var(--gold2);font-weight:600;font-size:15px}
+.inst{grid-row:span 2;padding:clamp(24px,3vw,40px);background:radial-gradient(90% 70% at 100% 0%,rgba(231,184,74,.16),transparent 60%),linear-gradient(180deg,rgba(24,19,8,.97),rgba(9,10,12,.98)) padding-box,conic-gradient(from var(--a),rgba(138,101,22,.5) 0deg,rgba(138,101,22,.5) 250deg,var(--gold2) 300deg,var(--gold) 320deg,rgba(138,101,22,.5) 360deg) border-box}
+.inst h3{font-size:clamp(30px,3.4vw,44px);font-weight:900}
+.inst p{flex:none;font-size:17px;max-width:46ch}
+.progs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:14px 0 18px}
+.prog{display:grid;gap:2px;min-height:64px;padding:12px 14px;border:1px solid var(--line);border-radius:12px;background:rgba(7,8,10,.7);text-decoration:none;transition:border-color .3s,background .3s}
+a.prog:hover{border-color:var(--gold);background:rgba(29,22,6,.8)}
+.prog b{font-family:"Exo 2";font-size:17px;color:var(--ink)}
+.prog span{font-size:13px;color:var(--mute)}
+.prog.soon{border-style:dashed;border-color:var(--deep)}
+.go{align-self:flex-start;margin-top:auto}
+@media(max-width:600px){.progs{grid-template-columns:minmax(0,1fr)}.go{align-self:stretch}}
+@media(max-width:860px){.egrid{grid-template-columns:minmax(0,1fr)}}
+
+/* prueba */
+.pend{border:1px dashed var(--gold);border-radius:18px;padding:22px;background:#120e04;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:24px;align-items:center}
+.pend h3{color:var(--gold2)}
+.pend p{color:var(--mute);font-size:15px}
+.nums{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+.nums div{background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:14px;text-align:center}
+.nums b{display:block;font-family:"Exo 2";font-size:30px;color:var(--gold)}
+.nums small{color:var(--mute);font-size:13px;line-height:1.3;display:block}
+.nums .q b{color:var(--mute)}
+@media(max-width:860px){.pend{grid-template-columns:minmax(0,1fr)}.nums{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+/* contacto */
+.cgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:start}
+form{background:linear-gradient(180deg,#12141a,#0b0c0f);border:1px solid var(--deep);border-radius:20px;padding:26px;display:grid;gap:14px;box-shadow:0 30px 80px -40px rgba(231,184,74,.4)}
+label{font-size:14px;color:var(--mute);display:grid;gap:6px}
+input,textarea{font:16px Inter,sans-serif;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:12px 14px;min-height:48px}
+textarea{min-height:110px;resize:vertical}
+.hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+.wa{margin-top:24px;display:grid;gap:6px;color:var(--mute);font-size:15px}
+@media(max-width:860px){.cgrid{grid-template-columns:minmax(0,1fr)}}
+
+footer{border-top:1px solid var(--line);padding:28px max(5vw,16px);color:var(--mute);font-size:14px}
+.fgrid{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr) minmax(0,1fr);gap:24px}
+.fgrid div{display:grid;gap:4px;align-content:start}
+.fgrid b{color:var(--ink);font-weight:600;margin-bottom:4px}
+.fgrid a:not(.brand){text-decoration:none;min-height:32px;display:flex;align-items:center}
+.fgrid a:hover{color:var(--gold2)}
+.copy{margin-top:22px;padding-top:16px;border-top:1px solid var(--line)}
+@media(max-width:700px){.fgrid{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.fgrid>div:first-child{grid-column:1/-1}}
+
+@keyframes pulse{50%{opacity:.4}}
+@keyframes flow{to{background-position:-200% 0}}
+@keyframes spin{to{--a:360deg}}
+@keyframes spin2{to{transform:rotate(360deg)}}
+@keyframes scan{0%{top:-120px}100%{top:100%}}
+@keyframes ring{0%{transform:scale(.4);opacity:1}100%{transform:scale(1.6);opacity:0}}
+@keyframes tape{to{transform:translateX(-50%)}}
+@keyframes wave{50%{height:100%}}
+@keyframes dash{to{stroke-dashoffset:-40}}
+.flow{stroke-dasharray:4 8;animation:dash 1.6s linear infinite}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+
+<header>
+  <div class="bar">
+    <a class="brand" href="#top"><i></i>consorcio<b>IA</b></a>
+    <nav><a href="#servicios">Qué construimos</a><a href="#metodo">Cómo trabajamos</a><a href="#ecosistema">Ecosistema</a><a href="https://www.institutodelaia.com">Instituto de la IA</a><a href="#diagnostico">Diagnóstico</a></nav>
+    <a class="btn p" href="https://wa.me/523339547736">WhatsApp</a>
+  </div>
+</header>
+
+<section class="hero band" id="top">
+  <div class="lion" id="viz" aria-label="León de consorcioIA con agentes activos">
+    <img src="leon.webp" width="1176" height="1021" fetchpriority="high" alt="León dorado de consorcioIA">
+    <div class="scan"></div>
+    <div class="fade"></div>
+    <svg id="lines" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"></svg>
+    <div class="eye"></div>
+    <div id="nodes"></div>
+  </div>
+  <div class="wrap hgrid">
+    <div>
+      <div class="tag">Ecosistema empresarial de inteligencia artificial · Guadalajara</div>
+      <h1>La IA que trabaja para ti, <span>mientras tú haces crecer tu negocio.</span></h1>
+      <p class="lead">Diseñamos agentes, automatizaciones y sistemas de datos que convierten procesos dispersos en una operación inteligente.</p>
+      <div class="ctas">
+        <a class="btn p" href="#diagnostico">Quiero mi diagnóstico</a>
+        <a class="btn s" href="https://wa.me/523339547736">Hablemos por WhatsApp</a>
+      </div>
+      <div class="chips">
+        <div class="chip"><b>24/7</b> atención con agentes de IA</div>
+        <div class="chip"><b>24 h</b> implementaciones</div>
+        <div class="chip"><b>Voz</b> que califica y agenda</div>
+      </div>
+      <div class="log" id="log" aria-live="polite"><em>Orquestador</em> · listo</div>
+    </div>
+    <div aria-hidden="true"></div>
+  </div>
+</section>
+
+<div class="tape" aria-hidden="true"><div id="tape"></div></div>
+
+<section class="band" id="servicios">
+  <div class="wrap">
+    <div class="head">
+      <div>
+        <div class="tag">Qué construimos</div>
+        <h2>Diez servicios, cuatro frentes.</h2>
+        <p class="lead">Implementamos, formamos y asesoramos para que la IA opere dentro de tu organización con resultados medibles.</p>
+      </div>
+      <a class="btn s" href="https://wa.me/523339547736">Solicita tu presupuesto</a>
+    </div>
+    <div class="bento" id="bento">
+      <article class="card c1">
+        <div class="ico"><svg viewBox="0 0 24 24"><path d="M12 3v3M5 9h14v9a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2zM9 13h.01M15 13h.01M9 17h6"/></svg></div>
+        <h3>Agentes que venden y atienden</h3>
+        <p>Atención 24/7 a prospectos y clientes en todos tus canales.</p>
+        <ul>
+          <li>Agentes de IA para ventas: califican, acompañan y cierran oportunidades.</li>
+          <li>Chatbots web y WhatsApp para captación, soporte y retención.</li>
+        </ul>
+      </article>
+      <article class="card c2">
+        <div class="ico"><svg viewBox="0 0 24 24"><path d="M12 3a3 3 0 0 0-3 3v6a3 3 0 0 0 6 0V6a3 3 0 0 0-3-3zM5 11a7 7 0 0 0 14 0M12 18v3"/></svg></div>
+        <h3>Agentes de voz 24/7</h3>
+        <p>Califican, agendan, resuelven y escalan. Cero llamadas sin atender.</p>
+        <div class="wave" id="wave"></div>
+      </article>
+      <article class="card c3">
+        <div class="ico"><svg viewBox="0 0 24 24"><circle cx="6" cy="6" r="2.5"/><circle cx="18" cy="6" r="2.5"/><circle cx="12" cy="18" r="2.5"/><path d="M8 7.5l3 8M16 7.5l-3 8M8.5 6h7"/></svg></div>
+        <h3>Automatización y multi-agente</h3>
+        <p>Flujos que conectan áreas, eliminan fricción y liberan al equipo.</p>
+        <ul>
+          <li>Automatización inteligente de procesos.</li>
+          <li>Implementaciones agentificadas: agentes que razonan, delegan y ejecutan.</li>
+        </ul>
+        <div class="stat">24 h</div>
+        <p>Soluciones operativas desplegadas en 24 horas.</p>
+      </article>
+      <article class="card c4">
+        <div class="ico"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/></svg></div>
+        <h3>Producto digital</h3>
+        <p>Presencia que convierte visitantes en clientes.</p>
+        <ul>
+          <li>Webs y landing pages.</li>
+          <li>Apps móviles y web integradas con IA.</li>
+          <li>Productos digitales con foco en conversión.</li>
+        </ul>
+      </article>
+      <article class="card c1">
+        <div class="ico"><svg viewBox="0 0 24 24"><path d="M3 20h18M6 16V9M11 16V5M16 16v-4M21 16V8"/></svg></div>
+        <h3>Estrategia y equipo</h3>
+        <p>Porque la transformación real requiere criterio, no solo tecnología.</p>
+        <ul>
+          <li>Diagnóstico IA empresarial: dónde aplicar IA hoy, con oportunidades reales.</li>
+          <li>Capacitación al personal: formación ejecutiva y operativa para que tu equipo la domine.</li>
+        </ul>
+      </article>
+      <article class="card c2">
+        <div class="ico"><svg viewBox="0 0 24 24"><path d="M5 12l4 4L19 6"/></svg></div>
+        <h3>Para tu operación</h3>
+        <p>Más rápida, eficiente y escalable, lista para competir en la economía digital.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="metodo" style="padding-top:0">
+  <div class="wrap">
+    <div class="head"><div><div class="tag">Cómo trabajamos</div><h2>Del reto a la operación, en tres pasos.</h2></div></div>
+    <div class="steps">
+      <div class="step"><h3>Comparte tu reto</h3><p>Cuéntanos qué quieres mejorar: vender, atender, automatizar, decidir o capacitar.</p></div>
+      <div class="step"><h3>Detecta oportunidades</h3><p>Hacemos el diagnóstico y encontramos por dónde empezar la IA en tu empresa.</p></div>
+      <div class="step"><h3>Activa tu siguiente paso</h3><p>Implementamos con criterio estratégico y enfoque en resultados.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="band eco" id="ecosistema">
+  <div class="wrap">
+    <div class="manifest">
+      <div class="tag">Todo un ecosistema</div>
+      <h2>No sólo implementamos. <em>También formamos a tu equipo.</em></h2>
+      <div class="keys" aria-label="Implementamos, formamos y conectamos">
+        <span><i></i>Implementamos</span><b aria-hidden="true"></b><span><i></i>Formamos</span><b aria-hidden="true"></b><span><i></i>Conectamos</span>
+      </div>
+      <p class="lead">consorcioIA forma, asesora e implementa. Porque la transformación real requiere criterio, no solo tecnología.</p>
+    </div>
+    <div class="egrid">
+      <div class="ecard inst">
+        <small>Formación · nuestro instituto</small>
+        <h3>Instituto de la IA</h3>
+        <p>Formación y capacitación estratégica en inteligencia artificial, para personas, equipos y empresas.</p>
+        <div class="progs">
+          <a class="prog" href="https://www.iaintensiva.com"><b>IA Intensiva</b><span>Programa piloto de capacitación · 5 días</span></a>
+          <a class="prog" href="https://wa.me/523339547736"><b>IA Intensiva Empresarial</b><span>Pregúntanos por WhatsApp</span></a>
+          <a class="prog" href="https://potencia.iaintensiva.com"><b>potencIA</b><span>Conócelo aquí</span></a>
+          <a class="prog" href="https://www.diplomadoialab.com"><b>Diplomado IA LAB</b><span>Formación profunda para equipos</span></a>
+        </div>
+        <a class="btn p go" href="https://www.institutodelaia.com">Visita institutodelaia.com →</a>
+      </div>
+      <a class="ecard" href="#servicios"><small>Implementación</small><h3>Implementa IA en tu negocio</h3><p>Agentes, automatizaciones y voz, desplegados en 24 horas.</p><span>Ver servicios →</span></a>
+      <a class="ecard" href="https://www.rodrigodelaia.com"><small>Eventos</small><h3>Conferencias empresariales</h3><p>Eventos y conferencias de inteligencia artificial para tu organización.</p><span>Ir a conferencias →</span></a>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="diagnostico" style="padding-top:0">
+  <div class="wrap cgrid">
+    <div>
+      <div class="tag">Diagnóstico IA</div>
+      <h2>Descubre dónde puedes aplicar IA hoy.</h2>
+      <p class="lead" style="margin-top:16px">Cuéntanos qué quieres mejorar. Identificaremos oportunidades inmediatas para vender, atender, automatizar, decidir y capacitar a tu equipo con inteligencia artificial.</p>
+      <div class="wa">¿Prefieres hablar ya?<a class="btn s" style="justify-self:start" href="https://wa.me/523339547736">WhatsApp 333 954 7736</a></div>
+    </div>
+    <form id="f" name="diagnostico-ia-consorcio" method="POST" data-netlify="true" netlify-honeypot="bot-field">
+      <input type="hidden" name="form-name" value="diagnostico-ia-consorcio">
+      <input type="hidden" name="subject" value="Nuevo diagnóstico IA desde consorcioia.com">
+      <p class="hp" aria-hidden="true"><label>No llenar <input name="bot-field" tabindex="-1" autocomplete="off"></label></p>
+      <h3>Conversemos sobre tu operación.</h3>
+      <label for="nombre">Nombre<input id="nombre" name="nombre" required placeholder="Tu nombre" autocomplete="name"></label>
+      <label for="empresa">Empresa<input id="empresa" name="empresa" placeholder="Nombre de tu empresa" autocomplete="organization"></label>
+      <label for="correo">Correo<input id="correo" name="correo" type="email" required placeholder="correo@empresa.com" autocomplete="email"></label>
+      <label for="mensaje">Mensaje<textarea id="mensaje" name="mensaje" placeholder="¿Qué reto quieres resolver con IA?"></textarea></label>
+      <button class="btn p" type="submit">Quiero descubrir dónde aplicar IA</button>
+    </form>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap fgrid">
+    <div><a class="brand" href="#top"><i></i>consorcio<b>IA</b></a><p>Ecosistema empresarial de inteligencia artificial · Guadalajara, México</p><p><a href="https://wa.me/523339547736">WhatsApp 333 954 7736</a></p></div>
+    <div><b>Formación</b><a href="https://www.institutodelaia.com">Instituto de la IA</a><a href="https://www.iaintensiva.com">IA Intensiva</a><a href="https://potencia.iaintensiva.com">potencIA</a><a href="https://www.diplomadoialab.com">Diplomado IA LAB</a></div>
+    <div><b>consorcioIA</b><a href="#servicios">Servicios</a><a href="#diagnostico">Diagnóstico IA</a><a href="https://www.rodrigodelaia.com">Conferencias</a></div>
+  </div>
+  <div class="wrap copy">© 2026 consorcioIA · Ecosistema empresarial de inteligencia artificial</div>
+</footer>
+
+<script>
+{
+const nodes=[
+  {t:'Ventas',s:'Agente comercial',x:64,y:10},
+  {t:'Voz',s:'Llamadas 24/7',x:86,y:24},
+  {t:'WhatsApp',s:'Chatbot',x:88,y:62},
+  {t:'Operación',s:'Automatización',x:70,y:86},
+  {t:'Datos',s:'Diagnóstico',x:40,y:74},
+  {t:'Equipo',s:'Capacitación',x:38,y:24}
+];
+const ex=53.6,ey=42.6;
+const msgs=['califica un prospecto nuevo','agenda una cita por teléfono','responde una duda en WhatsApp','corre un proceso sin intervención','detecta una oportunidad de mejora','prepara una sesión para tu equipo'];
+const box=document.getElementById('nodes'),svg=document.getElementById('lines'),log=document.getElementById('log');
+box.innerHTML=nodes.map((n,i)=>`<div class="node" id="n${i}" style="left:${n.x}%;top:${n.y}%"><b>${n.s}</b>${n.t}</div>`).join('');
+svg.innerHTML=nodes.map(n=>`<line x1="${ex}" y1="${ey}" x2="${n.x}" y2="${n.y}" stroke="#8a6516" stroke-width="1" vector-effect="non-scaling-stroke"/><line class="flow" x1="${ex}" y1="${ey}" x2="${n.x}" y2="${n.y}" stroke="#ffdf8a" stroke-width="1.4" vector-effect="non-scaling-stroke"/>`).join('');
+let k=0;
+const tick=()=>{document.querySelectorAll('.node').forEach(e=>e.classList.remove('on'));document.getElementById('n'+k).classList.add('on');log.innerHTML='<em>'+nodes[k].t+'</em> · '+msgs[k];k=(k+1)%nodes.length};
+tick();
+if(!matchMedia('(prefers-reduced-motion: reduce)').matches)setInterval(tick,2200);
+
+const items=['Diagnóstico IA empresarial','Automatización inteligente','Agentes de IA para ventas','Agentes de voz 24/7','Chatbots web y WhatsApp','Capacitación al personal','Productos digitales','Webs y landing pages','Apps móviles y web','Implementaciones agentificadas'];
+document.getElementById('tape').innerHTML=[...items,...items].map(t=>`<span>${t}</span>`).join('');
+document.getElementById('wave').innerHTML=Array.from({length:28},(_,i)=>`<i style="animation-delay:${(i%7)*.12}s;height:${20+((i*37)%60)}%"></i>`).join('');
+
+document.querySelectorAll('.card,.ecard').forEach(c=>{c.insertAdjacentHTML('beforeend','<i class="hud"></i>');if(c.classList.contains('card'))c.insertAdjacentHTML('beforeend','<span class="live">Activo</span>')});
+document.querySelectorAll('.card,.ecard').forEach(c=>c.addEventListener('pointermove',e=>{const r=c.getBoundingClientRect();c.style.setProperty('--x',e.clientX-r.left+'px');c.style.setProperty('--y',e.clientY-r.top+'px')}));
+
+}
+</script>
+</body>
+</html>
