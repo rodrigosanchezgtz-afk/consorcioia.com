@@ -47,6 +47,14 @@ header{position:sticky;top:0;z-index:20;background:rgba(7,8,10,.78);backdrop-fil
 nav{display:flex;gap:26px;font-size:15px;color:var(--mute)}
 nav a{text-decoration:none}nav a:hover{color:var(--ink)}
 @media(max-width:860px){nav{display:none}}
+.acts{display:flex;align-items:center;gap:12px;flex:none}
+.co{display:inline-flex;align-items:center;gap:7px;min-height:38px;padding:0 14px;border:1px solid rgba(231,184,74,.38);border-radius:999px;color:var(--mute);font-size:13.5px;font-weight:600;text-decoration:none;white-space:nowrap;transition:color .2s,border-color .2s,background .2s}
+.co svg{width:14px;height:14px;flex:none;color:var(--gold)}
+.co:hover{color:var(--ink);border-color:var(--gold);background:rgba(231,184,74,.08)}
+header .bar{gap:20px}header nav{gap:22px}
+@media(max-width:1240px){header nav{font-size:14px;gap:18px}.co svg{display:none}}
+@media(max-width:600px){.acts{gap:8px}.co{font-size:12px;padding:0 10px;min-height:36px;gap:5px}.co svg{width:12px;height:12px}}
+@media(max-width:400px){header .bar{gap:10px}header .brand{font-size:18px}header .bar .btn{padding:0 12px}.co svg{display:none}.co{white-space:normal;line-height:1.15;text-align:center;max-width:84px;padding:4px 10px;border-radius:12px}}
 
 /* portada */
 .hero{position:relative;overflow:hidden;background:var(--bg)}
@@ -205,7 +213,10 @@ footer{border-top:1px solid var(--line);padding:28px max(5vw,16px);color:var(--m
   <div class="bar">
     <a class="brand" href="#top"><i></i><span>consorcio<b>IA</b></span></a>
     <nav><a href="#servicios">Qué construimos</a><a href="#metodo">Cómo trabajamos</a><a href="#ecosistema">Ecosistema</a><a href="https://www.institutodelaia.com">Instituto de la IA</a><a href="#diagnostico">Diagnóstico</a></nav>
-    <a class="btn p" href="https://wa.me/523339547736">WhatsApp</a>
+    <div class="acts">
+      <a class="co" href="https://centrooperativo.consorcioia.com/" target="_blank" rel="noopener"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="1.5" y="1.5" width="5" height="5" rx="1.2"/><rect x="9.5" y="1.5" width="5" height="5" rx="1.2"/><rect x="1.5" y="9.5" width="5" height="5" rx="1.2"/><rect x="9.5" y="9.5" width="5" height="5" rx="1.2"/></svg>Centro Operativo</a>
+      <a class="btn p" href="https://wa.me/523339547736">WhatsApp</a>
+    </div>
   </div>
 </header>
 
